@@ -73,15 +73,15 @@ About 29k lines of TypeScript, ~70 API routes, and ~350 commits since March 2026
 
 ## My role
 
-I'm a live sound engineer, not a career software engineer. I built this because I was the one living with the problem every week.
+**Product Owner, Designer, and Technical Producer**
 
-I worked as the **product owner, designer and producer** of the project, and used AI coding assistants (Claude Code and OpenAI Codex) as the engineering team:
+As an audio engineer, I identified the operational problem firsthand and led the development of a solution using AI coding assistants (Claude Code and OpenAI Codex). I defined the product requirements, designed the user experience, directed implementation, tested functionality, and managed production releases.
 
-- **Defined the product** from first-hand venue operations: which roles matter, why sound stays per-show while bar and door recur weekly, and what a band actually needs before load-in.
-- **Wrote the specs and acceptance criteria** for each phase, then reviewed, tested and redirected the AI's implementation until it matched how a venue actually runs.
-- **Set the guardrails.** Written coding rules, design principles and a "don't change schema, auth or production config without asking" policy kept AI-generated changes small and reviewable.
-- **Ran the release process.** Typecheck, tests and a production build gate every deploy, followed by a health check after release.
-- **Operated it in production.** I onboarded real staff, handled a DNS and email-domain migration when a hosting plan lapsed, and turned feedback from the floor into the next release.
+- **Product owner: defined the requirements.** I drew on day-to-day venue operations to decide which roles matter, why sound stays per-show while bar and door recur weekly, and what a band actually needs before load-in. I wrote the specs and acceptance criteria for each phase.
+- **Designer: shaped the user experience.** I designed the manager planner, the phone-first staff view and the public event briefs around how people actually work a show night, and kept a written set of design principles to hold the product consistent.
+- **Technical producer: directed implementation.** I broke the work into phases, directed the AI assistants and reviewed every change. Written coding rules (no schema, auth or production-config changes without sign-off) kept AI-generated work small and reviewable.
+- **Tested the functionality.** I verified each feature against real venue scenarios before release, backed by typecheck, unit tests, a production build gate and a cross-tenant isolation probe.
+- **Managed production releases.** I handled deploys and post-release health checks, onboarded real staff, handled a DNS and email-domain migration when a hosting plan lapsed, and turned feedback from the floor into the next release.
 
 The takeaway: domain expertise plus clear direction and tight review loops let one person ship and run a real multi-tenant product.
 
