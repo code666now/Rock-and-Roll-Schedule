@@ -1,0 +1,821 @@
+.main {
+  width: 100%;
+  padding: 32px 24px 48px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.eyebrow,
+.label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 44px;
+  letter-spacing: 0.03em;
+}
+
+.subtext {
+  max-width: 620px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.weekControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.weekControls button {
+  height: 40px;
+  min-width: 42px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg2);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.weekControls button:hover {
+  border-color: var(--accent);
+}
+
+.newButton {
+  min-width: 150px !important;
+  background: var(--accent) !important;
+  color: #0c0d0e !important;
+}
+
+.matrixShell {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg2);
+}
+
+.matrixTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.matrixTopline strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.04em;
+}
+
+.loading {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.error {
+  margin: 16px 20px;
+  padding: 12px 14px;
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  color: var(--danger);
+  background: rgba(224, 88, 79, 0.08);
+}
+
+.success {
+  padding: 12px 14px;
+  border: 1px solid rgba(103, 184, 148, 0.45);
+  border-radius: 8px;
+  color: var(--confirmed);
+  background: rgba(103, 184, 148, 0.08);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.matrixScroller {
+  overflow-x: auto;
+}
+
+.matrixGrid {
+  display: grid;
+  grid-template-columns: 230px repeat(7, minmax(180px, 1fr));
+  min-width: 1490px;
+}
+
+.headerCell {
+  min-height: 112px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.cornerCell {
+  display: flex;
+  align-items: flex-start;
+  padding: 18px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dayCell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 14px;
+  border-left: 1px solid var(--border);
+}
+
+.dayCell > span {
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+
+.eventChips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eventChips em,
+.emptyCell {
+  color: var(--muted);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.eventChip {
+  overflow: hidden;
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowContents {
+  display: contents;
+}
+
+.roleCell {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 148px;
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.roleIcon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(232, 255, 61, 0.08);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 900;
+}
+
+.roleCell strong {
+  display: block;
+  font-size: 15px;
+}
+
+.roleCell span:last-child {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.roleCell a {
+  grid-column: 2;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.roleSwatch {
+  width: 12px;
+  height: 38px;
+  border-radius: 999px;
+}
+
+.bar_staff {
+  background: var(--accent);
+}
+
+.door_staff {
+  background: var(--warn);
+}
+
+.security {
+  background: var(--confirmed);
+}
+
+.bodyCell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 148px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.mobileCellHeader {
+  display: none;
+}
+
+.bodyCell:hover,
+.bodyCell:focus {
+  outline: none;
+  background: rgba(232, 255, 61, 0.035);
+  box-shadow: inset 0 0 0 1px rgba(232, 255, 61, 0.18);
+}
+
+.assignmentCard {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.assignmentTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.assignmentTop strong {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assignmentTop span {
+  flex: none;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.assignmentCard p {
+  overflow: hidden;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assignmentCard small {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.filled {
+  border-color: rgba(103, 184, 148, 0.28);
+}
+
+.adjusted {
+  border-color: var(--accent);
+  background: rgba(232, 255, 61, 0.06);
+}
+
+.skipped {
+  border-color: rgba(220, 178, 79, 0.62);
+  background: rgba(220, 178, 79, 0.09);
+}
+
+.skipped .assignmentTop span,
+.skipped small {
+  color: var(--warn);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.legend div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.normalSwatch,
+.adjustedSwatch,
+.skippedSwatch {
+  width: 18px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.normalSwatch {
+  border: 1px solid rgba(103, 184, 148, 0.28);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.adjustedSwatch {
+  border: 1px solid var(--accent);
+  background: rgba(232, 255, 61, 0.08);
+}
+
+.skippedSwatch {
+  border: 1px solid rgba(220, 178, 79, 0.62);
+  background: rgba(220, 178, 79, 0.09);
+}
+
+.footnote {
+  max-width: 840px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.drawerScrim {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  border: 0;
+  background: rgba(0, 0, 0, 0.56);
+  cursor: pointer;
+}
+
+.detailDrawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: min(520px, 100vw);
+  height: 100vh;
+  padding: 26px;
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+  background: #101010;
+  box-shadow: -24px 0 80px rgba(0, 0, 0, 0.48);
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.drawerHeader h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 34px;
+  letter-spacing: 0.03em;
+  line-height: 0.95;
+}
+
+.drawerHeader span {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.drawerHeader button {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg2);
+  color: var(--text);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.drawerShows,
+.drawerEmpty,
+.ruleCard,
+.pauseBox,
+.replaceBox {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.drawerShows {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+}
+
+.drawerShows strong,
+.drawerEmpty strong {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.drawerShows span,
+.drawerShows em,
+.drawerEmpty span {
+  color: var(--muted);
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.45;
+}
+
+.ruleList {
+  display: grid;
+  gap: 12px;
+}
+
+.ruleCard {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+}
+
+.ruleCardFocused {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(232, 255, 61, 0.16);
+}
+
+.ruleTop {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.ruleAvatar {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(232, 255, 61, 0.1);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 900;
+}
+
+.ruleTop strong {
+  display: block;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.ruleTop em,
+.pauseNote {
+  display: block;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.ruleActions,
+.editActions,
+.pauseBox div,
+.replaceBox div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ruleActions button,
+.editActions button,
+.pauseBox button,
+.replaceBox button,
+.drawerPrimary {
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg2);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ruleActions button,
+.editActions button,
+.pauseBox button,
+.replaceBox button {
+  padding: 0 12px;
+}
+
+.ruleActions button:hover,
+.editActions button:hover,
+.pauseBox button:hover,
+.replaceBox button:hover {
+  border-color: var(--accent);
+}
+
+.ruleActions .dangerLink:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.pauseBox,
+.replaceBox {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+}
+
+.pauseBox {
+  border-color: rgba(220, 178, 79, 0.48);
+  background: rgba(220, 178, 79, 0.08);
+}
+
+.replaceBox {
+  border-color: rgba(232, 255, 61, 0.36);
+  background: rgba(232, 255, 61, 0.055);
+}
+
+.replaceBox p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.replaceBox em {
+  color: var(--warn);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.pauseBox label,
+.replaceBox label,
+.editForm label {
+  display: grid;
+  gap: 7px;
+}
+
+.pauseBox span,
+.replaceBox span,
+.editForm span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pauseBox input,
+.replaceBox select,
+.editForm input,
+.editForm select {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #141414;
+  color: var(--text);
+  padding: 0 10px;
+}
+
+.editForm {
+  display: grid;
+  gap: 12px;
+}
+
+.timeFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.drawerEmpty {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+}
+
+.drawerPrimary {
+  width: 100%;
+  padding: 0 14px;
+  background: var(--accent);
+  color: #101010;
+}
+
+@media (max-width: 900px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .main {
+    padding: 84px 16px 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .detailDrawer {
+    padding: 22px 16px;
+  }
+
+  .drawerHeader h2 {
+    font-size: 30px;
+  }
+
+  .timeFields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 72px 14px 30px;
+  }
+
+  .header h1 {
+    font-size: 38px;
+    line-height: 0.95;
+  }
+
+  .subtext {
+    font-size: 15px;
+  }
+
+  .weekControls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 46px 1fr 46px;
+  }
+
+  .newButton {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .matrixTopline {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 18px 16px;
+  }
+
+  .matrixTopline strong {
+    font-size: 28px;
+    line-height: 0.95;
+  }
+
+  .matrixScroller {
+    margin: 0;
+    overflow-x: visible;
+  }
+
+  .matrixGrid {
+    display: block;
+    min-width: 0;
+  }
+
+  .cornerCell,
+  .dayCell {
+    display: none;
+  }
+
+  .rowContents {
+    display: block;
+    border-top: 1px solid var(--border);
+  }
+
+  .rowContents:first-of-type {
+    border-top: 0;
+  }
+
+  .roleCell {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 10px;
+    min-height: 0;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .roleSwatch {
+    display: none;
+  }
+
+  .roleCell a {
+    grid-column: 1 / -1;
+  }
+
+  .bodyCell {
+    min-height: 0;
+    padding: 14px 16px 16px;
+    border-left: 0;
+  }
+
+  .mobileCellHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .mobileCellHeader strong {
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .mobileCellHeader span {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .assignmentCard {
+    padding: 12px;
+  }
+
+  .assignmentTop {
+    align-items: flex-start;
+  }
+
+  .assignmentTop span {
+    max-width: 88px;
+    text-align: right;
+    white-space: normal;
+  }
+
+  .assignmentCard p {
+    white-space: normal;
+  }
+
+  .legend {
+    display: grid;
+    gap: 12px;
+  }
+}

@@ -1,0 +1,229 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(8, 8, 8, 0.08) 0%, rgba(8, 8, 8, 0.9) 58%, #080808 100%),
+    radial-gradient(circle at 18% 8%, rgba(66, 150, 136, 0.5), transparent 30%),
+    radial-gradient(circle at 48% 0%, rgba(212, 47, 20, 0.42), transparent 34%),
+    radial-gradient(circle at 78% 4%, rgba(238, 152, 22, 0.34), transparent 32%),
+    radial-gradient(circle at 58% 16%, rgba(128, 82, 185, 0.36), transparent 38%),
+    #080808;
+  background-size: 100% 100%, 120% 90%, 130% 90%, 120% 90%, 140% 100%, 100% 100%;
+  animation: stageLights 18s ease-in-out infinite alternate;
+  padding: 24px;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(180deg, rgba(255, 196, 44, 0.08), transparent 42%),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.1), transparent 46%);
+  opacity: 0.85;
+}
+
+.page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(8, 8, 8, 0.42) 42%, #080808 78%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 120px);
+  pointer-events: none;
+}
+
+@keyframes stageLights {
+  0% {
+    background-position: 0 0, 0% 0%, 45% 0%, 100% 0%, 58% 0%, 0 0;
+  }
+  100% {
+    background-position: 0 0, 16% 4%, 34% 8%, 86% 3%, 66% 10%, 0 0;
+  }
+}
+
+.box {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  background: rgba(18, 18, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  box-shadow: 0 22px 80px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(18px);
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 190px;
+  height: 190px;
+  margin-bottom: 16px;
+}
+
+.logoImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+.toggle {
+  display: flex;
+  gap: 4px;
+  background: var(--bg3);
+  border-radius: 6px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+
+.toggleBtn {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-body);
+}
+.toggleBtn:hover { color: var(--text); }
+.toggleActive {
+  background: var(--bg2);
+  color: var(--text) !important;
+  border: 1px solid var(--border);
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.passwordWrap {
+  position: relative;
+}
+
+.passwordWrap input {
+  padding-right: 76px;
+}
+
+.eyeBtn {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  min-width: 54px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg3);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.eyeBtn:hover {
+  color: var(--text);
+  border-color: #3a3a3a;
+}
+
+.error {
+  font-size: 13px;
+  color: var(--accent2);
+  text-align: center;
+}
+
+.staffNote {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.staffConfirm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 0;
+}
+
+.staffConfirmIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #0d2010;
+  border: 1px solid #1a4020;
+  color: #4ade80;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.staffConfirm p {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.staffConfirmSub {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--muted) !important;
+  line-height: 1.6 !important;
+}
+
+.forgotLink {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  align-self: center;
+}
+.forgotLink:hover { color: var(--text); }
+.forgotLink:disabled { opacity: 0.6; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none;
+  }
+}

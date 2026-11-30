@@ -1,0 +1,567 @@
+.nav {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 100;
+  display: flex;
+  width: 232px;
+  height: 100dvh;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 94%, black);
+}
+
+.mobileBar,
+.drawerBackdrop {
+  display: none;
+}
+
+.searchScrim {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 72px 14px 18px;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+.searchSheet {
+  width: min(100%, 560px);
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(232, 255, 61, 0.08), transparent 32%),
+    color-mix(in srgb, var(--bg2) 92%, black);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+  padding: 16px;
+}
+
+.searchHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.searchEyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--signal);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.searchHeader h2 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 34px;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.searchClose {
+  width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg3);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.searchInputWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  margin: 16px 0 14px;
+  padding: 0 14px;
+  border: 1px solid rgba(232, 255, 61, 0.38);
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--signal);
+}
+
+.searchInputWrap span {
+  flex: 0 0 auto;
+  font-size: 24px;
+}
+
+.searchInputWrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: 700 17px var(--font-body);
+}
+
+.searchInputWrap input::placeholder {
+  color: var(--muted);
+}
+
+.quickGrid,
+.searchResults,
+.searchSection {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.quickLink,
+.searchResult {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 62px;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.quickLink strong,
+.searchResult strong {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 850;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quickLink span,
+.searchResult small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quickLink:hover,
+.searchResult:hover {
+  border-color: rgba(232, 255, 61, 0.5);
+  background: rgba(232, 255, 61, 0.07);
+}
+
+.searchSection > span {
+  margin-top: 4px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.searchState {
+  margin: 8px 0 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.nav + :global(main) {
+  width: calc(100vw - 232px) !important;
+  max-width: none !important;
+  margin: 0 0 0 232px !important;
+}
+
+.brandBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 22px 18px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.05em;
+  text-align: left;
+}
+
+.logoMark {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+}
+
+.logoImage,
+.mobileLogoImage,
+.lockIconImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.productLabel {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.links {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  overflow: auto;
+  padding: 18px 12px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.groupLabel {
+  padding: 0 8px 6px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.link {
+  min-height: 38px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.link:hover {
+  color: var(--text);
+  background: var(--bg3);
+}
+
+.active {
+  border-color: rgba(232, 230, 223, 0.32);
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--text) !important;
+}
+
+.disabled {
+  cursor: default;
+  opacity: 0.38;
+}
+
+.disabled:hover {
+  color: var(--muted);
+  background: transparent;
+}
+
+.footer {
+  padding: 14px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.logout {
+  width: 100%;
+  min-height: 38px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.logout:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav {
+    width: 148px;
+  }
+
+  .nav + :global(main) {
+    width: calc(100vw - 148px) !important;
+    margin-left: 148px !important;
+  }
+
+  .brandBlock {
+    padding: 18px 12px 14px;
+  }
+
+  .logo {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .productLabel {
+    display: none;
+  }
+
+  .links {
+    gap: 16px;
+    padding: 14px 8px;
+  }
+
+  .link {
+    min-height: 44px;
+    padding: 9px 8px;
+    font-size: 11px;
+  }
+
+  .footer {
+    padding: 12px 8px;
+  }
+
+  .logout {
+    min-height: 44px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .mobileBar {
+    position: sticky;
+    top: 0;
+    z-index: 98;
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 96%, black);
+  }
+
+  .menuButton,
+  .mobileTitle,
+  .searchButton {
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg2);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .menuButton {
+    width: 48px;
+    font-size: 20px;
+  }
+
+  .searchButton {
+    width: 48px;
+    flex: 0 0 auto;
+    color: var(--signal);
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .mobileTitle {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 21px;
+    letter-spacing: 0.06em;
+    text-align: left;
+    padding: 0 14px;
+  }
+
+  .mobileTitle span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobileLogoMark {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 auto;
+  }
+
+  .drawerBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: block;
+    border: 0;
+    background: rgba(0, 0, 0, 0.62);
+  }
+
+  .nav {
+    z-index: 130;
+    width: min(86vw, 320px);
+    transform: translateX(-105%);
+    box-shadow: 24px 0 60px rgba(0, 0, 0, 0.45);
+    transition: transform 180ms ease;
+  }
+
+  .drawerOpen {
+    transform: translateX(0);
+  }
+
+  .nav + :global(main) {
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  .brandBlock {
+    padding-top: 20px;
+  }
+
+  .link,
+  .logout {
+    min-height: 46px;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 768px) {
+  .searchScrim {
+    display: none;
+  }
+}
+
+.trialChip {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  background: rgba(232, 255, 61, 0.08);
+  border: 1px solid rgba(232, 255, 61, 0.42);
+  color: var(--signal);
+}
+.trialChip:hover { background: rgba(232, 255, 61, 0.14); }
+
+.lockScrim {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.lockCard {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 36px 28px;
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lockIcon {
+  align-self: center;
+  display: inline-flex;
+  width: 64px;
+  height: 64px;
+}
+
+.lockCard h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 0.02em;
+}
+
+.lockCard p {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.lockNote {
+  font-size: 12px !important;
+  color: var(--muted) !important;
+}
+
+.lockError { color: var(--danger); font-size: 13px; }
+
+.lockSubscribe {
+  background: var(--accent);
+  color: #000;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+.lockSubscribe:hover { background: #d4eb00; }
+.lockSubscribe:disabled { opacity: 0.6; cursor: default; }
+
+.lockSignOut {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 6px;
+}
+.lockSignOut:hover { color: var(--text); }

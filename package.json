@@ -1,0 +1,37 @@
+{
+  "name": "rock-and-roll-schedule",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit --incremental false",
+    "lint": "next lint --no-cache",
+    "start": "next start -p ${PORT:-3000}",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node scripts/migrate.js && node scripts/seed.js"
+  },
+  "dependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "bcryptjs": "^3.0.3",
+    "next": "^14.2.35",
+    "pg": "^8.11.5",
+    "react": "^18",
+    "react-dom": "^18",
+    "resend": "^6.9.4",
+    "stripe": "^22.3.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^20",
+    "@types/pg": "^8.20.0",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.35",
+    "typescript": "^5",
+    "vitest": "^4.1.8"
+  }
+}

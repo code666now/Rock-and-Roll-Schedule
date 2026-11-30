@@ -1,0 +1,517 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(8, 9, 10, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.modal {
+  width: min(520px, 100%);
+  max-height: min(780px, calc(100vh - 48px));
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg2);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.62);
+}
+
+.head,
+.success {
+  padding: 22px 24px 0;
+}
+
+.topbar,
+.monthNav,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.topbar span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.close {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg3);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.head h2,
+.success h2 {
+  margin: 14px 0 5px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+
+.head p,
+.success p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.engineers {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 18px 24px 14px;
+}
+
+.engineerTab {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg3);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.engineerAvatar {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: rgba(112, 211, 139, 0.12);
+  color: var(--confirmed);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.engineerCheck {
+  color: var(--accent);
+  opacity: 0;
+  font-size: 11px;
+}
+
+.engineerTabActive {
+  border-color: rgba(232, 255, 61, 0.55);
+  background: rgba(232, 255, 61, 0.09);
+  color: var(--accent);
+}
+
+.engineerTabActive .engineerCheck {
+  opacity: 1;
+}
+
+.patternNote {
+  display: grid;
+  gap: 7px;
+  margin: 0 24px 16px;
+  padding: 14px;
+  border: 1px solid rgba(232, 255, 61, 0.25);
+  border-radius: 10px;
+  background: rgba(232, 255, 61, 0.055);
+}
+
+.patternNote {
+  border-color: rgba(112, 211, 139, 0.28);
+  background: rgba(112, 211, 139, 0.07);
+}
+
+.patternNote strong {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.patternNote span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.monthBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.monthNav {
+  justify-content: flex-start;
+}
+
+.monthNav button,
+.toggleAll {
+  min-height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg3);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.monthNav button {
+  width: 34px;
+  font-size: 18px;
+}
+
+.monthNav strong {
+  min-width: 120px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.monthHint {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.toggleAll {
+  padding: 0 12px;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 24px 0;
+}
+
+.selectLabel {
+  margin: 8px 0 2px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.shiftList {
+  display: grid;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.shiftRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 58px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.shiftRow input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.shiftRowDim {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.shiftRowRemoving {
+  opacity: 0.72;
+}
+
+.shiftMain {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.shiftMain strong {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shiftMain span {
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.shiftMain .alreadyText {
+  color: var(--confirmed);
+}
+
+.badge {
+  padding: 5px 9px;
+  border: 1px solid rgba(112, 211, 139, 0.38);
+  border-radius: 4px;
+  color: var(--confirmed);
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.standingBadge {
+  padding: 5px 9px;
+  border: 1px solid rgba(232, 255, 61, 0.34);
+  border-radius: 4px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.removeLink {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  text-align: right;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.removeLink:hover {
+  color: var(--danger);
+}
+
+.removedInline {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.removedInline button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.removedInline button:hover {
+  color: var(--text);
+}
+
+.empty {
+  padding: 34px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.notify {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.notify strong {
+  color: var(--text);
+}
+
+.notify small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.toggle {
+  width: 38px;
+  height: 21px;
+  position: relative;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 11px;
+  background: var(--confirmed);
+  cursor: pointer;
+}
+
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  background: #fff;
+  transition: all 0.15s ease;
+}
+
+.toggleOff {
+  border: 1px solid var(--border);
+  background: var(--bg3);
+}
+
+.toggleOff::after {
+  right: auto;
+  left: 2px;
+}
+
+.footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footerActions span {
+  margin-left: auto;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.cancel,
+.confirm,
+.secondary {
+  min-height: 42px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cancel,
+.secondary {
+  padding: 0 15px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  text-transform: none;
+  text-decoration: underline;
+}
+
+.confirm {
+  padding: 0 18px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #090909;
+}
+
+.confirm:disabled {
+  cursor: not-allowed;
+  opacity: 0.46;
+}
+
+.success {
+  display: grid;
+  gap: 16px;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.successIcon {
+  font-size: 32px;
+}
+
+.successList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--bg3);
+  list-style: none;
+}
+
+.successList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+}
+
+.successList strong {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.successCheck {
+  color: var(--confirmed);
+  flex: 0 0 auto;
+}
+
+.successList span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.successActions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .scrim {
+    padding: 12px;
+  }
+
+  .monthBar,
+  .footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .shiftRow {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+  }
+
+  .date {
+    grid-column: 2 / 3;
+  }
+
+  .shiftMain {
+    grid-column: 2 / 3;
+  }
+}

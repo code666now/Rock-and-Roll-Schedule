@@ -1,0 +1,446 @@
+.main {
+  width: 100%;
+  padding: 24px;
+}
+
+.staffNav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.staffNav span {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.staffNav a {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.memoryLayout {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  gap: 18px;
+  min-height: calc(100dvh - 112px);
+}
+
+.artistPane,
+.memoryWorkspace {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(18, 18, 18, 0.86);
+}
+
+.artistPane {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  overflow: hidden;
+}
+
+.memoryWorkspace {
+  padding: 28px;
+}
+
+.header {
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  letter-spacing: 0.06em;
+}
+
+.header p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.search {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 14px;
+}
+
+.artistList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.artistItem {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 10px;
+  width: 100%;
+  min-height: 82px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.artistItem:hover,
+.artistItemActive {
+  border-color: rgba(232, 255, 0, 0.78);
+  background: rgba(232, 255, 0, 0.045);
+}
+
+.artistName {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.artistMeta {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.statusBadge {
+  align-self: start;
+  width: fit-content;
+  padding: 4px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.saved {
+  border-color: rgba(58, 210, 118, 0.45);
+  color: #72e59d;
+}
+
+.notes {
+  border-color: rgba(232, 255, 0, 0.45);
+  color: var(--accent);
+}
+
+.empty {
+  display: grid;
+  min-height: 160px;
+  place-items: center;
+  padding: 22px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.emptyLink {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.workspaceHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.workspaceHeader h2 {
+  margin: 6px 0 4px;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.05;
+}
+
+.workspaceHeader p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.primaryAction,
+.secondaryAction,
+.saveBtn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.primaryAction,
+.saveBtn {
+  border: 0;
+  background: var(--accent);
+  color: #000;
+}
+
+.secondaryAction {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+
+.secondaryAction:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.saveBtn {
+  width: fit-content;
+}
+
+.saveBtn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.memorySection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.memorySection h3 {
+  margin: 4px 0 0;
+  font-size: 20px;
+}
+
+.memorySection p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.setupHero {
+  margin-top: 22px;
+  border-color: rgba(232, 255, 0, 0.24);
+  background: rgba(232, 255, 0, 0.035);
+}
+
+.setupEditor {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.workspaceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.workspaceGrid .memorySection:last-child {
+  grid-column: 1 / -1;
+}
+
+.workspaceEmpty {
+  display: grid;
+  min-height: 420px;
+  place-items: center;
+  text-align: center;
+}
+
+.workspaceEmpty h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.workspaceEmpty p {
+  margin: 0;
+  color: var(--muted);
+}
+
+
+@media (max-width: 1023px) {
+  .memoryLayout {
+    grid-template-columns: minmax(260px, 330px) minmax(0, 1fr);
+  }
+
+  .memoryWorkspace {
+    padding: 22px;
+  }
+
+  .workspaceGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .main {
+    padding: 72px 14px 30px;
+  }
+
+  .memoryLayout {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .artistPane,
+  .memoryWorkspace {
+    border-radius: 8px;
+  }
+
+  .artistPane {
+    max-height: none;
+    padding: 16px;
+    overflow: visible;
+  }
+
+  .header {
+    margin-bottom: 14px;
+  }
+
+  .header h1 {
+    font-size: 38px;
+    line-height: 0.95;
+  }
+
+  .header p {
+    font-size: 15px;
+  }
+
+  .search {
+    min-height: 48px;
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+
+  .artistList {
+    display: grid;
+    grid-auto-columns: minmax(230px, 82vw);
+    grid-auto-flow: column;
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 2px 8px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .artistItem {
+    min-height: 112px;
+    scroll-snap-align: start;
+  }
+
+  .artistName {
+    white-space: normal;
+  }
+
+  .statusBadge {
+    max-width: 106px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .memoryWorkspace {
+    padding: 18px;
+  }
+
+  .workspaceHeader {
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 18px;
+  }
+
+  .workspaceHeader h2 {
+    font-size: 36px;
+    line-height: 0.95;
+    overflow-wrap: anywhere;
+  }
+
+  .setupHero {
+    margin-top: 18px;
+  }
+
+  .memorySection {
+    padding: 16px;
+  }
+
+  .memorySection h3 {
+    font-size: 18px;
+    line-height: 1.15;
+  }
+
+  .setupEditor {
+    min-height: 150px;
+    font-size: 16px;
+  }
+
+  .workspaceGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .primaryAction,
+  .secondaryAction,
+  .saveBtn {
+    width: 100%;
+  }
+
+  
+}
